@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Jayant Arora — Backend Developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#fdf6f0;--sand:#f4ebe1;--ink:#141409;--lime:#d8e05a;--mint:#b8f093;--gold:#f5da5a;--grey:#6b6a60;
+ --disp:'Oswald','Impact','Arial Narrow',sans-serif;--mono:'JetBrains Mono',ui-monospace,Menlo,monospace;
+ box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:var(--mono);overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+.disp{font-family:var(--disp);font-weight:700;text-transform:uppercase;line-height:.88;margin:0}
+.tag{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--grey)}
+.wrap{padding:0 clamp(20px,4vw,78px)}
+.btn{display:inline-flex;align-items:center;gap:10px;font:700 14px var(--mono);letter-spacing:.1em;text-transform:uppercase;padding:18px 28px;border-radius:999px;border:2px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer;transition:transform .2s,background .2s}
+.btn:hover{transform:translateY(-3px)}
+.btn.lime{background:var(--lime)}
+.dash{border:0;border-top:2px dashed #cfe08f;margin:0}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+
+/* nav */
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:var(--cream);border-bottom:2px solid var(--ink);display:flex;align-items:center;justify-content:space-between;padding:14px clamp(20px,4vw,78px)}
+.logo{font:700 32px var(--disp);text-transform:uppercase}
+.logo sup{font-size:12px}
+.links{display:flex;gap:10px}
+.links a{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--grey);padding:10px 18px;border-radius:999px;border:2px solid transparent;transition:.2s}
+.links a.on{background:var(--lime);color:var(--ink);border-color:var(--ink);font-weight:700}
+nav .btn{padding:12px 22px}
+
+/* hero */
+.hero{position:relative;padding-top:70px;padding-bottom:50px}
+.meta{display:flex;justify-content:space-between;max-width:calc(100% - 640px);font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--grey);padding-bottom:30px;border-bottom:2px dashed #cfe08f}
+.name{position:relative;z-index:2;font-size:clamp(70px,16.5vw,300px);margin-top:70px;pointer-events:none}
+.name span{display:block}
+.name .l2{margin-left:11%;margin-top:-.04em}
+.badge{position:absolute;z-index:3;left:44%;top:190px;width:min(17vw,260px);aspect-ratio:1;border-radius:50%;background:var(--ink);border:12px solid var(--lime);display:grid;place-items:center;font:700 clamp(36px,5.5vw,84px) var(--disp);color:var(--lime);animation:spin 18s linear infinite}
+.badge b{animation:spin 18s linear infinite reverse}
+@keyframes spin{to{transform:rotate(360deg)}}
+.photo{position:absolute;z-index:1;right:clamp(20px,4vw,78px);top:80px;width:min(30vw,580px);height:calc(100% - 130px);border:3px solid var(--ink);border-radius:30px;overflow:hidden;background:#b08560}
+.photo svg{width:100%;height:100%;display:block}
+.pill{position:absolute;left:16px;right:16px;bottom:16px;background:var(--cream);border:2px solid var(--ink);border-radius:999px;padding:12px 22px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;font-weight:500}
+.cta-row{position:relative;z-index:4;display:flex;gap:18px;flex-wrap:wrap;margin-top:40px}
+
+/* manifesto */
+.mani{background:var(--ink);color:var(--cream);padding:70px clamp(20px,4vw,78px) 90px}
+.mani h2{font-size:clamp(64px,12vw,210px);margin-top:30px;line-height:.95}
+.mani .row{display:flex;align-items:center;gap:.25em;white-space:nowrap}
+.hl{display:inline-block;color:var(--ink);padding:0 .12em;transform:translateX(0);transition:transform .35s}
+.hl.a{background:var(--lime)}.hl.b{background:var(--mint)}.hl.c{background:var(--gold)}
+.hl:hover{transform:translateX(18px) rotate(-1.5deg)}
+.mani p{max-width:520px;font-size:16px;line-height:1.7;color:#d8d5c8;margin-top:40px}
+
+/* sections */
+.sec{padding-top:70px;padding-bottom:70px}
+.sh{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin-bottom:34px}
+.sh h2{font-size:clamp(48px,8vw,130px)}
+.sh sup{font:700 15px var(--mono);margin-right:18px;vertical-align:baseline}
+.stack-row{display:grid;grid-template-columns:90px 1fr auto;gap:20px;align-items:center;padding:40px 20px;border-top:2px dashed #cfe08f;transition:background .25s}
+.stack-row:last-child{border-bottom:2px dashed #cfe08f}
+.stack-row:hover,.stack-row.act{background:var(--lime)}
+.stack-row .n{font:700 52px var(--disp);color:#c9c6bd}
+.stack-row:hover .n{color:#aab33a}
+.stack-row h3{font-size:clamp(44px,5.5vw,84px)}
+.stack-row p{max-width:520px;font-size:16px;line-height:1.6;color:#55544a;margin:14px 0 0}
+.chips{display:flex;flex-wrap:wrap;gap:12px;justify-content:flex-end;max-width:560px}
+.chip{border:2px solid var(--ink);border-radius:999px;padding:12px 22px;font:700 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;background:var(--cream)}
+
+/* before after */
+.ba{background:var(--sand)}
+.ba h2{display:flex;align-items:center;justify-content:space-between;gap:16px;font-size:clamp(56px,12vw,210px)}
+.amp{width:clamp(70px,11vw,200px);aspect-ratio:1;border-radius:50%;border:8px solid #4b5a1e;background:#cfccc3;display:grid;place-items:center;font:700 clamp(40px,6vw,100px) var(--disp);color:#4b5a1e;flex:none}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:50px}
+.card{position:relative;border:3px solid var(--ink);border-radius:30px;overflow:hidden;aspect-ratio:1.5;transition:transform .3s}
+.card:hover{transform:scale(1.015)}
+.card svg{width:100%;height:100%;display:block}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:50px;border-top:2px dashed #cfe08f;padding-top:36px}
+.stats b{display:block;font:700 clamp(48px,6vw,96px) var(--disp);line-height:1}
+.stats span{font-size:13px;color:var(--grey);letter-spacing:.06em;text-transform:uppercase}
+
+/* process */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;position:relative;margin-top:60px}
+.steps::before{content:"";position:absolute;left:8%;right:8%;top:108px;border-top:2px dashed #cfe08f}
+.step{text-align:center;position:relative;cursor:pointer}
+.circ{width:min(15vw,214px);aspect-ratio:1;margin:0 auto 34px;border-radius:50%;border:7px solid var(--ink);background:var(--cream);display:grid;place-items:center;font:700 clamp(40px,5vw,76px) var(--disp);transition:.25s}
+.step.on .circ,.step:hover .circ{background:var(--lime);transform:scale(1.06)}
+.step h4{font:700 28px var(--disp);text-transform:uppercase;margin:0 0 12px}
+.step p{font-size:15px;line-height:1.6;color:#55544a;max-width:270px;margin:0 auto}
+
+/* contact */
+.contact{background:var(--ink);padding:70px clamp(20px,4vw,78px) 40px;color:var(--cream)}
+.contact h2{font-size:clamp(70px,17vw,300px);color:var(--lime);display:flex;align-items:center;gap:.15em;line-height:1;margin-top:60px}
+.contact h2 svg{width:.8em;height:.5em;flex:none}
+.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-top:60px;padding-top:24px;border-top:2px dashed #3a3a22;font-size:13px;color:#a7a596;text-transform:uppercase;letter-spacing:.1em}
+
+@media(max-width:1000px){
+ .links{display:none}
+ .meta{max-width:100%}
+ .photo{position:relative;right:auto;top:auto;width:100%;height:480px;margin-top:40px}
+ .badge{top:150px;left:38%}
+ .stack-row{grid-template-columns:50px 1fr}.chips{grid-column:1/-1;justify-content:flex-start}
+ .cards,.stats,.steps{grid-template-columns:1fr}.steps::before{display:none}
+ .circ{width:150px}.mani .row{white-space:normal;flex-wrap:wrap}
+ .sh{flex-direction:column;align-items:flex-start}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="root"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.23.9/babel.min.js"></script>
+<script type="text/babel">
+const { useState, useEffect } = React;
+
+const NAV = [["stack","Stack"],["before-after","Before·After"],["work","Work"],["process","Process"]];
+const STACK = [
+ ["Frontend","Interfaces that don't lag and don't fall apart. SSR, design systems, accessibility, 90+ in Lighthouse.",["TypeScript","React","Vue","Next.js","Vite"]],
+ ["Backend","APIs, queues, databases and deploys. From data schema to Kubernetes healthcheck — no \"not my area\".",["Node.js","Python","Go","PostgreSQL","Redis","Docker"]],
+ ["Testing","Unit, integration, e2e and load. Tests get written before a bug reaches prod, not after.",["Jest","Playwright","Cypress","k6","Storybook"]],
+];
+const STEPS = [
+ ["Audit","I read the code, metrics and logs. Then tell you honestly what's on fire."],
+ ["Architecture","A plan: stack, data schema, testing strategy."],
+ ["Development","One-week iterations, a demo every Friday."],
+ ["Tests","Green CI means you can sleep. Releases without surprises."],
+];
+
+function Nav({active}){
+  return (
+    <nav>
+      <a className="logo" href="#top">Jayant Arora<sup>®</sup></a>
+      <div className="links">
+        {NAV.map(([id,l])=>(<a key={id} href={"#"+id} className={active===id?"on":""}>{l}</a>))}
+      </div>
+      <a className="btn lime" href="#contact">Say hello <Arrow/></a>
+    </nav>
+  );
+}
+function Arrow({w=22}){
+  return <svg width={w} height="12" viewBox="0 0 22 12" fill="none" stroke="currentColor" strokeWidth="2.2"><path d="M0 6h20M15 1l5 5-5 5"/></svg>;
+}
+
+function Portrait(){
+  return (
+    <svg viewBox="0 0 400 560" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Portrait illustration of a smiling developer">
+      <rect width="400" height="560" fill="#b08560"/>
+      <path d="M40 560C50 440 120 400 200 400s150 40 160 160z" fill="#f2c94c"/>
+      <path d="M150 410l50 150 50-150-50-20z" fill="#fdf6f0"/>
+      <rect x="175" y="330" width="50" height="80" rx="20" fill="#c98f6a"/>
+      <ellipse cx="200" cy="260" rx="82" ry="98" fill="#d9a077"/>
+      <path d="M118 245c-12-80 40-130 90-125 55 4 84 50 74 125-14-40-30-62-80-64-40 0-70 22-84 64z" fill="#2a1a12"/>
+      <g fill="none" stroke="#6b5a40" strokeWidth="3"><circle cx="168" cy="258" r="22"/><circle cx="234" cy="258" r="22"/><path d="M190 256h22"/></g>
+      <circle cx="168" cy="258" r="5" fill="#2a1a12"/><circle cx="234" cy="258" r="5" fill="#2a1a12"/>
+      <path d="M160 310q40 40 82 0z" fill="#fff"/><path d="M160 310q40 40 82 0" fill="none" stroke="#8a4a3a" strokeWidth="3"/>
+    </svg>
+  );
+}
+
+function Hero(){
+  return (
+    <header className="hero wrap" id="top">
+      <div className="meta"><span>jayantx.me — Backend</span><span>Delhi NCR, India · IST</span></div>
+      <div className="badge" aria-hidden="true"><b>DEV</b></div>
+      <h1 className="name disp"><span>Jayant</span><span className="l2">Arora</span></h1>
+      <div className="photo"><Portrait/><div className="pill">// The dev you can trust with prod</div></div>
+      <div className="cta-row">
+        <a className="btn lime" href="#contact">Discuss a project <Arrow/></a>
+        <a className="btn" href="https://drive.google.com/file/d/1QfHqWf7UafgeIouEUpKerYpcesmlRkd-/view?usp=sharing" target="_blank" rel="noopener noreferrer">Resume</a>
+        <a className="btn" href="https://github.com/JayantXdev" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a className="btn" href="https://www.linkedin.com/in/jayant-arora-78754424a/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      </div>
+    </header>
+  );
+}
+
+function Manifesto(){
+  return (
+    <section className="mani">
+      <div className="tag" style={{color:"#8f8d80"}}>// Manifesto</div>
+      <h2 className="disp">
+        <div className="row"><span>I build</span><span className="hl a">Front.</span></div>
+        <div className="row"><span>I build</span><span className="hl b">Back.</span></div>
+        <div className="row"><span>I test</span><span className="hl c">Everything.</span></div>
+      </h2>
+      <p>One person instead of a distributed team: interface, API, database, pipeline and tests — in a single pair of hands. Nothing gets lost between departments, because there are no departments.</p>
+    </section>
+  );
+}
+
+function Stack(){
+  const [act,setAct]=useState(0);
+  return (
+    <section className="sec wrap" id="stack">
+      <div className="sh"><h2 className="disp"><sup>(01)</sup>What I work with</h2><span className="tag">// Languages &amp; tools</span></div>
+      <div>
+        {STACK.map(([t,d,c],i)=>(
+          <div key={t} className={"stack-row"+(act===i?" act":"")} onMouseEnter={()=>setAct(i)} tabIndex={0} onFocus={()=>setAct(i)}>
+            <span className="n">0{i+1}</span>
+            <div><h3 className="disp">{t}</h3><p>{d}</p></div>
+            <div className="chips">{c.map(x=><span className="chip" key={x}>{x}</span>)}</div>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+function Tired(){
+  return (
+    <svg viewBox="0 0 600 400" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Developer exhausted at night in front of red error logs">
+      <rect width="600" height="400" fill="#10131a"/>
+      <g fill="#1d2433" stroke="#2c3550"><rect x="230" y="120" width="150" height="110"/><rect x="390" y="110" width="150" height="120"/><rect x="60" y="130" width="150" height="100"/></g>
+      <g stroke="#c0505a" strokeWidth="2" opacity=".8">{[0,1,2,3,4,5,6,7].map(i=><g key={i}><line x1="240" x2={300+i*8} y1={135+i*12} y2={135+i*12}/><line x1="400" x2={470+i*5} y1={125+i*13} y2={125+i*13}/></g>)}</g>
+      <rect x="0" y="300" width="600" height="100" fill="#0a0c10"/>
+      <ellipse cx="160" cy="300" rx="90" ry="70" fill="#1a1c22"/>
+      <circle cx="170" cy="240" r="38" fill="#7a5a45"/>
+      <path d="M140 235c10-30 60-30 66 0" fill="#1a1109"/>
+      <path d="M200 270l30-30" stroke="#7a5a45" strokeWidth="14" strokeLinecap="round"/>
+      <circle cx="90" cy="60" r="8" fill="#f2d48a"/><path d="M70 60l-40 60h80z" fill="#f2d48a" opacity=".15"/>
+    </svg>
+  );
+}
+function Happy(){
+  return (
+    <svg viewBox="0 0 600 400" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Developer walking happily with a laptop">
+      <rect width="600" height="400" fill="#c9e03c"/>
+      <ellipse cx="260" cy="390" rx="130" ry="14" fill="#0000001a"/>
+      <path d="M255 235l-45 150h30l40-110 30 110h30l-20-150z" fill="#1a2030"/>
+      <path d="M240 130h80l20 110h-120z" fill="#f2522e"/>
+      <path d="M285 130l15 110" stroke="#fdf6f0" strokeWidth="26"/>
+      <rect x="245" y="185" width="70" height="46" rx="4" fill="#cfd2d6" transform="rotate(-8 280 208)"/>
+      <circle cx="285" cy="90" r="32" fill="#c98f6a"/>
+      <path d="M255 85c0-35 60-40 62 0-12-14-48-14-62 0z" fill="#2a1a12"/>
+      <path d="M268 100q18 16 34 0" fill="#fff" stroke="#6a3a2a" strokeWidth="2"/>
+    </svg>
+  );
+}
+
+function BeforeAfter(){
+  return (
+    <section className="ba sec wrap" id="before-after">
+      <h2 className="disp"><span>Before</span><span className="amp">&amp;</span><span>After</span></h2>
+      <div className="tag" style={{marginTop:16}}>// Average numbers across US client projects, first 6 months of working with me</div>
+      <div className="cards">
+        <div className="card"><Tired/><div className="pill">Before: 2 AM, red logs, deadline was yesterday</div></div>
+        <div className="card"><Happy/><div className="pill">After: releases on schedule, sleep at night</div></div>
+      </div>
+      <div className="stats">
+        <div><b>-72%</b><span>Production incidents</span></div>
+        <div><b>3.4x</b><span>Release frequency</span></div>
+        <div><b>94</b><span>Lighthouse score</span></div>
+      </div>
+    </section>
+  );
+}
+
+function Process(){
+  const [on,setOn]=useState(2);
+  return (
+    <section className="sec wrap" id="process">
+      <div className="sh"><h2 className="disp"><sup>(03)</sup>How the work goes</h2><span className="tag">// 4 steps, no magic</span></div>
+      <hr className="dash"/>
+      <div className="steps">
+        {STEPS.map(([t,d],i)=>(
+          <div key={t} className={"step"+(on===i?" on":"")} onMouseEnter={()=>setOn(i)} onClick={()=>setOn(i)}>
+            <div className="circ">0{i+1}</div>
+            <h4>{t}</h4><p>{d}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+function Contact(){
+  return (
+    <section className="contact" id="contact">
+      <div className="tag" style={{color:"#8f8d80"}}>// Got a project? A bug? Doubts?</div>
+      <a href="https://www.linkedin.com/in/jayant-arora-78754424a/" target="_blank" rel="noopener noreferrer"><h2 className="disp">Write me <svg viewBox="0 0 120 60" fill="none" stroke="currentColor" strokeWidth="9" strokeLinecap="round" strokeLinejoin="round"><path d="M4 30h108M84 6l28 24-28 24"/></svg></h2></a>
+      <div className="foot"><span>Jayant Arora® 2026</span><a style={{color:"var(--lime)"}} href="https://github.com/JayantXdev" target="_blank" rel="noopener noreferrer">GitHub</a><a style={{color:"var(--lime)"}} href="https://www.linkedin.com/in/jayant-arora-78754424a/" target="_blank" rel="noopener noreferrer">LinkedIn</a><a style={{color:"var(--lime)"}} href="https://drive.google.com/file/d/1QfHqWf7UafgeIouEUpKerYpcesmlRkd-/view?usp=sharing" target="_blank" rel="noopener noreferrer">Resume</a><span>Delhi NCR, India</span></div>
+    </section>
+  );
+}
+
+function App(){
+  const [active,setActive]=useState("");
+  useEffect(()=>{
+    const ids=NAV.map(n=>n[0]);
+    const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)setActive(e.target.id)}),{rootMargin:"-40% 0px -50% 0px"});
+    ids.forEach(id=>{const el=document.getElementById(id);el&&io.observe(el)});
+    return ()=>io.disconnect();
+  },[]);
+  return (<>
+    <Nav active={active}/>
+    <Hero/><Manifesto/><Stack/><BeforeAfter/>
+    <section id="work" style={{position:"relative",top:-1}}></section>
+    <Process/><Contact/>
+  </>);
+}
+ReactDOM.createRoot(document.getElementById("root")).render(<App/>);
+</script>
+</body>
+</html>
